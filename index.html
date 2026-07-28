@@ -553,6 +553,18 @@
       font-size: 0.8rem;
     }
 
+    .form-legal {
+      margin: 0.55rem 0 0;
+      color: #c9c9c5;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+
+    .form-legal a {
+      font-weight: 800;
+      text-underline-offset: 0.16em;
+    }
+
     .form-status {
       min-height: 1.3rem;
       margin: 0.8rem 0 0;
@@ -602,6 +614,7 @@
     }
 
     .waitlist-form--hero .form-note,
+    .waitlist-form--hero .form-legal,
     .waitlist-form--hero .form-status[data-state] {
       color: var(--white);
     }
@@ -688,12 +701,14 @@
       text-underline-offset: 0.15em;
     }
 
-    .social-links {
+    .footer-links {
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 1rem;
     }
 
-    .social-links a {
+    .footer-links a {
       font-weight: 800;
       letter-spacing: 0.06em;
       text-underline-offset: 0.2em;
@@ -895,8 +910,9 @@
       }
 
       .footer-disclosure,
-      .social-links {
+      .footer-links {
         grid-column: 1;
+        justify-content: flex-start;
       }
 
       .footer-disclosure {
@@ -985,14 +1001,15 @@
               autocomplete="email"
               inputmode="email"
               placeholder="you@example.com"
-              aria-describedby="hero-form-note hero-form-status"
+              aria-describedby="hero-form-note hero-form-legal hero-form-status"
               required>
             <button type="submit" data-submit>
               <span data-submit-label>Get first access</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p class="form-note" id="hero-form-note">First access + 10% off. No noise.</p>
+          <p class="form-note" id="hero-form-note">Sample updates, launch news, first access + a 10% launch offer.</p>
+          <p class="form-legal" id="hero-form-legal">By selecting "Get first access," you agree to receive Braeswim emails and to the <a href="terms.html">Terms</a>, and acknowledge the <a href="privacy.html">Privacy Policy</a>. Unsubscribe anytime.</p>
           <p class="form-status" id="hero-form-status" data-status role="status" aria-live="polite"></p>
           <noscript><p class="form-note">Submitting will open Braeswim's secure Kit form.</p></noscript>
         </form>
@@ -1072,14 +1089,15 @@
               autocomplete="email"
               inputmode="email"
               placeholder="you@example.com"
-              aria-describedby="form-note form-status"
+              aria-describedby="form-note form-legal form-status"
               required>
             <button type="submit" data-submit>
               <span data-submit-label>Get first access</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p class="form-note" id="form-note">First access + 10% off. No noise.</p>
+          <p class="form-note" id="form-note">Sample updates, launch news, first access + a 10% launch offer.</p>
+          <p class="form-legal" id="form-legal">By selecting "Get first access," you agree to receive Braeswim emails and to the <a href="terms.html">Terms</a>, and acknowledge the <a href="privacy.html">Privacy Policy</a>. Unsubscribe anytime.</p>
           <p class="form-status" id="form-status" data-status role="status" aria-live="polite"></p>
           <noscript><p class="form-note">Submitting will open Braeswim's secure Kit form.</p></noscript>
         </form>
@@ -1090,13 +1108,15 @@
         <p class="footer-disclosure">
           Temporary editorial photography for visual direction only. Garments shown are not Braeswim's debut top.
           Photos via Pexels:
-          <a href="https://www.pexels.com/photo/1757978/" target="_blank" rel="noopener">João Guilger</a>,
-          <a href="https://www.pexels.com/photo/8070277/" target="_blank" rel="noopener">Ksenia Chernaya</a>,
-          <a href="https://www.pexels.com/photo/8759782/" target="_blank" rel="noopener">RDNE Stock project</a>.
+          <a href="https://www.pexels.com/photo/1757978/" target="_blank" rel="noopener noreferrer">João Guilger</a>,
+          <a href="https://www.pexels.com/photo/8070277/" target="_blank" rel="noopener noreferrer">Ksenia Chernaya</a>,
+          <a href="https://www.pexels.com/photo/8759782/" target="_blank" rel="noopener noreferrer">RDNE Stock project</a>.
         </p>
-        <nav class="social-links" aria-label="Social links">
-          <a href="https://instagram.com/braeswims" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://tiktok.com/@braeswims" target="_blank" rel="noopener">TikTok</a>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="https://instagram.com/braeswims" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://tiktok.com/@braeswims" target="_blank" rel="noopener noreferrer">TikTok</a>
         </nav>
       </footer>
     </section>
