@@ -4,8 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0068ff">
-  <meta name="description" content="Braeswim is developing a minimal triangle bikini top for fuller cups. Join the waitlist for first access.">
+  <meta name="description" content="Braeswim is developing a minimal triangle bikini top for fuller cups. Join for first access to the debut release.">
   <title>Braeswim | Supportive swim for fuller cups</title>
+  <script>
+    document.documentElement.classList.add("js");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion-ok");
+    }
+  </script>
 
   <style>
     :root {
@@ -18,6 +24,8 @@
       --page-pad: clamp(1rem, 3.2vw, 3.5rem);
       --display: Arial, "Helvetica Neue", Helvetica, sans-serif;
       --body: Arial, "Helvetica Neue", Helvetica, sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --scroll-progress: 0;
     }
 
     *,
@@ -42,7 +50,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    body,
     button,
     input {
       font: inherit;
@@ -100,7 +107,7 @@
     }
 
     .site-header {
-      position: absolute;
+      position: fixed;
       inset: 0 0 auto;
       z-index: 20;
       display: flex;
@@ -108,6 +115,33 @@
       justify-content: space-between;
       padding: calc(1rem + env(safe-area-inset-top)) var(--page-pad) 1rem;
       pointer-events: none;
+      border-bottom: 1px solid transparent;
+      transition:
+        padding 260ms var(--ease-out),
+        background-color 260ms var(--ease-out),
+        border-color 260ms var(--ease-out),
+        backdrop-filter 260ms var(--ease-out);
+    }
+
+    .site-header::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      background: var(--blue);
+      content: "";
+      transform: scaleX(var(--scroll-progress));
+      transform-origin: left center;
+    }
+
+    .site-header.is-scrolled {
+      padding-top: calc(0.65rem + env(safe-area-inset-top));
+      padding-bottom: 0.65rem;
+      border-color: var(--line);
+      background: rgba(251, 251, 248, 0.9);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
     }
 
     .site-header a {
@@ -116,41 +150,65 @@
 
     .wordmark {
       display: inline-block;
+      padding: 0.58rem 0.72rem;
       color: var(--ink);
+      background: rgba(251, 251, 248, 0.94);
       font-family: var(--display);
       font-size: clamp(1rem, 1.8vw, 1.45rem);
       font-weight: 900;
       letter-spacing: -0.05em;
       line-height: 1;
       text-decoration: none;
+      transition: background-color 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled .wordmark {
+      background: transparent;
     }
 
     .wordmark span {
       display: inline-block;
       margin-left: 0.04em;
       transform: skewX(-10deg);
+      transition: color 220ms var(--ease-out), transform 220ms var(--ease-out);
     }
 
     .header-link {
       display: inline-flex;
-      min-height: 2.75rem;
+      min-height: 3.25rem;
       align-items: center;
       justify-content: center;
-      padding: 0.7rem 1rem;
+      gap: 0.85rem;
+      padding: 0.85rem 1.35rem;
       color: var(--ink);
       background: var(--white);
-      font-size: 0.7rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       line-height: 1;
       text-decoration: none;
       text-transform: uppercase;
-      transition: color 160ms ease, background-color 160ms ease;
+      transition:
+        color 220ms var(--ease-out),
+        background-color 220ms var(--ease-out),
+        transform 220ms var(--ease-out);
     }
 
-    .header-link:hover {
+    .header-link span:last-child {
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled .header-link {
       color: var(--white);
       background: var(--ink);
+    }
+
+    .header-link:focus-visible {
+      outline-color: var(--ink);
+    }
+
+    .header-link:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .hero {
@@ -173,6 +231,29 @@
       object-position: 50% 45%;
     }
 
+    .scroll-cue {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      display: inline-flex;
+      min-height: 2.8rem;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.7rem 0.9rem;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+    }
+
+    .scroll-cue span:last-child {
+      animation: cue-drop 1.8s var(--ease-out) infinite;
+    }
+
     .hero-copy {
       display: flex;
       min-width: 0;
@@ -185,7 +266,7 @@
 
     .eyebrow {
       margin: 0 0 1.4rem;
-      font-size: 0.68rem;
+      font-size: clamp(0.75rem, 0.72vw, 0.82rem);
       font-weight: 800;
       letter-spacing: 0.14em;
       line-height: 1.2;
@@ -214,10 +295,10 @@
     }
 
     .hero-sub {
-      max-width: 30rem;
+      max-width: 34rem;
       margin-bottom: 2rem;
-      font-size: clamp(1rem, 1.25vw, 1.25rem);
-      line-height: 1.35;
+      font-size: clamp(1.2rem, 1.7vw, 1.65rem);
+      line-height: 1.3;
     }
 
     .product {
@@ -225,6 +306,7 @@
       min-height: 100svh;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       background: var(--white);
+      scroll-margin-top: 5rem;
     }
 
     .product-copy {
@@ -247,9 +329,10 @@
     }
 
     .product-body {
-      max-width: 33rem;
+      max-width: 36rem;
       margin-bottom: 0;
-      font-size: clamp(1rem, 1.25vw, 1.25rem);
+      font-size: clamp(1.2rem, 1.55vw, 1.55rem);
+      line-height: 1.35;
     }
 
     .design-intent {
@@ -264,7 +347,7 @@
     .design-intent li {
       padding: 0.9rem 0.6rem 0 0;
       border-right: 1px solid var(--line);
-      font-size: 0.65rem;
+      font-size: clamp(0.75rem, 0.75vw, 0.82rem);
       font-weight: 800;
       letter-spacing: 0.08em;
       line-height: 1.25;
@@ -291,6 +374,11 @@
     .founder-media img {
       height: 100%;
       object-fit: cover;
+    }
+
+    .motion-ok .product-media img,
+    .motion-ok .founder-media img {
+      transform: translate3d(0, var(--image-drift, 0), 0) scale(1.035);
     }
 
     .product-media img {
@@ -323,8 +411,8 @@
     .founder-body {
       max-width: 39rem;
       margin-bottom: clamp(2.5rem, 7vh, 5rem);
-      font-size: clamp(1.05rem, 1.5vw, 1.4rem);
-      line-height: 1.45;
+      font-size: clamp(1.2rem, 1.65vw, 1.6rem);
+      line-height: 1.4;
     }
 
     .fit-note {
@@ -334,7 +422,7 @@
       padding-top: 1rem;
       grid-template-columns: 8rem minmax(0, 1fr);
       border-top: 1px solid var(--ink);
-      font-size: 0.7rem;
+      font-size: 0.82rem;
       line-height: 1.35;
     }
 
@@ -354,6 +442,7 @@
       flex-direction: column;
       color: var(--white);
       background: var(--ink);
+      scroll-margin-top: 5rem;
     }
 
     .join-inner {
@@ -375,7 +464,8 @@
     .join-copy p {
       max-width: 30rem;
       margin-bottom: 0;
-      font-size: clamp(1rem, 1.2vw, 1.2rem);
+      font-size: clamp(1.2rem, 1.5vw, 1.5rem);
+      line-height: 1.35;
     }
 
     .waitlist-form {
@@ -395,7 +485,7 @@
     .waitlist-form label {
       display: block;
       margin-bottom: 0.8rem;
-      font-size: 0.68rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -409,12 +499,12 @@
     .waitlist-form input {
       width: 100%;
       min-width: 0;
-      min-height: 3.75rem;
+      min-height: 4.25rem;
       padding: 0 1rem;
       color: var(--ink);
       border: 0;
       background: var(--white);
-      font-size: 1rem;
+      font-size: 1.05rem;
     }
 
     .waitlist-form input::placeholder {
@@ -424,7 +514,8 @@
 
     .waitlist-form button {
       display: inline-flex;
-      min-height: 3.75rem;
+      min-width: 10rem;
+      min-height: 4.25rem;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
@@ -432,16 +523,22 @@
       color: var(--white);
       border: 1px solid var(--blue);
       background: var(--blue);
-      font-size: 0.7rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      transition: color 160ms ease, background-color 160ms ease;
+      transition:
+        color 180ms var(--ease-out),
+        background-color 180ms var(--ease-out),
+        transform 120ms var(--ease-out);
     }
 
-    .waitlist-form button:hover {
-      color: var(--ink);
-      background: var(--white);
+    .waitlist-form button span:last-child {
+      transition: transform 180ms var(--ease-out);
+    }
+
+    .waitlist-form button:active:not(:disabled) {
+      transform: translateY(1px) scale(0.985);
     }
 
     .waitlist-form button:disabled {
@@ -453,7 +550,7 @@
     .form-note {
       margin: 0.8rem 0 0;
       color: #c9c9c5;
-      font-size: 0.72rem;
+      font-size: 0.8rem;
     }
 
     .form-status {
@@ -461,6 +558,14 @@
       margin: 0.8rem 0 0;
       font-size: 0.8rem;
       font-weight: 700;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    .form-status[data-state] {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .form-status[data-state="success"] {
@@ -477,16 +582,23 @@
       background: var(--white);
     }
 
-    .waitlist-form--hero button:hover {
-      color: var(--white);
-      border-color: var(--ink);
-      background: var(--ink);
-    }
-
     .waitlist-form--hero button:disabled {
       color: var(--white);
       border-color: #4f4f4f;
       background: #4f4f4f;
+    }
+
+    .waitlist-form.is-success input {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .waitlist-form.is-success button,
+    .waitlist-form--hero.is-success button {
+      color: var(--ink);
+      border-color: var(--white);
+      background: var(--white);
+      cursor: default;
     }
 
     .waitlist-form--hero .form-note,
@@ -501,8 +613,63 @@
       align-items: end;
       gap: 1.5rem;
       border-top: 1px solid rgba(251, 251, 248, 0.28);
-      font-size: 0.63rem;
+      font-size: clamp(0.68rem, 0.7vw, 0.76rem);
       line-height: 1.4;
+    }
+
+    .js.motion-ok [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 480ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 480ms var(--ease-out) var(--reveal-delay, 0ms);
+    }
+
+    .js.motion-ok [data-reveal].is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js.motion-ok .hero-copy > * {
+      opacity: 0;
+      animation: hero-rise 620ms var(--ease-out) forwards;
+    }
+
+    .js.motion-ok .hero-copy > :nth-child(1) {
+      animation-delay: 80ms;
+    }
+
+    .js.motion-ok .hero-copy > :nth-child(2) {
+      animation-delay: 150ms;
+    }
+
+    .js.motion-ok .hero-copy > :nth-child(3) {
+      animation-delay: 220ms;
+    }
+
+    .js.motion-ok .hero-copy > :nth-child(4) {
+      animation-delay: 290ms;
+    }
+
+    @keyframes hero-rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cue-drop {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      45% {
+        transform: translateY(0.28rem);
+      }
     }
 
     .footer-wordmark {
@@ -533,11 +700,44 @@
       text-transform: uppercase;
     }
 
-    @media (max-width: 900px) {
-      .site-header {
-        position: absolute;
+    @media (hover: hover) {
+      .wordmark:hover span {
+        color: var(--blue);
+        transform: translateX(0.08em) skewX(-10deg);
       }
 
+      .header-link:hover {
+        color: var(--white);
+        background: var(--blue);
+        transform: translateY(-2px);
+      }
+
+      .header-link:hover span:last-child {
+        transform: translateX(0.25rem);
+      }
+
+      .scroll-cue:hover {
+        color: var(--white);
+        background: var(--blue);
+      }
+
+      .waitlist-form button:hover:not(:disabled) {
+        color: var(--ink);
+        background: var(--white);
+      }
+
+      .waitlist-form button:hover:not(:disabled) span:last-child {
+        transform: translateX(0.3rem);
+      }
+
+      .waitlist-form--hero button:hover:not(:disabled) {
+        color: var(--white);
+        border-color: var(--ink);
+        background: var(--ink);
+      }
+    }
+
+    @media (max-width: 900px) {
       .header-link {
         color: var(--white);
         background: var(--ink);
@@ -652,9 +852,9 @@
       }
 
       .header-link {
-        min-height: 2.5rem;
-        padding-inline: 0.8rem;
-        font-size: 0.62rem;
+        min-height: 2.85rem;
+        padding-inline: 0.95rem;
+        font-size: 0.7rem;
       }
 
       .eyebrow {
@@ -663,10 +863,6 @@
 
       .product-copy {
         padding-top: 3rem;
-      }
-
-      .design-intent li {
-        font-size: 0.57rem;
       }
 
       .fit-note {
@@ -708,6 +904,16 @@
       }
     }
 
+    @media (max-width: 400px) {
+      .waitlist-form--hero .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .waitlist-form--hero button {
+        width: 100%;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -717,7 +923,19 @@
       *::before,
       *::after {
         scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
         transition-duration: 0.01ms !important;
+      }
+
+      [data-reveal],
+      .is-visible,
+      .hero-copy > *,
+      .product-media img,
+      .founder-media img,
+      .scroll-cue span {
+        opacity: 1 !important;
+        transform: none !important;
       }
     }
   </style>
@@ -728,7 +946,10 @@
 
   <header class="site-header">
     <a class="wordmark" href="#top" aria-label="Braeswim home">BRAE<span>SWIM</span></a>
-    <a class="header-link" href="#join">Get first access</a>
+    <a class="header-link" href="#join">
+      <span>Get first access</span>
+      <span aria-hidden="true">→</span>
+    </a>
   </header>
 
   <main id="main">
@@ -740,12 +961,16 @@
           height="2700"
           alt="Woman in a white swimsuit against a vivid blue sky"
           fetchpriority="high">
+        <a class="scroll-cue" href="#debut" aria-label="Explore the debut top">
+          <span>Explore</span>
+          <span aria-hidden="true">↓</span>
+        </a>
       </div>
 
       <div class="hero-copy">
-        <p class="eyebrow">Style 001 / In development</p>
+        <p class="eyebrow">Debut top / In development</p>
         <h1 id="hero-title">Triangle tops, without the tradeoff.</h1>
-        <p class="hero-sub">Supportive swim for fuller cups, now in development.</p>
+        <p class="hero-sub">Minimal swim for fuller cups, now in development.</p>
         <form
           class="waitlist-form waitlist-form--hero"
           data-waitlist
@@ -763,7 +988,7 @@
               aria-describedby="hero-form-note hero-form-status"
               required>
             <button type="submit" data-submit>
-              <span data-submit-label>Join</span>
+              <span data-submit-label>Get first access</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -774,15 +999,15 @@
       </div>
     </section>
 
-    <section class="product" aria-labelledby="product-title">
+    <section class="product" id="debut" aria-labelledby="product-title">
       <div class="product-copy">
-        <div class="product-main">
-          <p class="eyebrow">Style 001</p>
-          <h2 id="product-title">Looks effortless. Works harder.</h2>
-          <p class="product-body">Style 001 starts with the line we love, then works support into the cup, band and straps. Clean outside. Thoughtful underneath.</p>
+        <div class="product-main" data-reveal>
+          <p class="eyebrow">Debut top</p>
+          <h2 id="product-title">Looks effortless. Designed to work harder.</h2>
+          <p class="product-body">Our debut top starts with the line we love, then develops shape and support through the cup, band and straps. Clean outside. Thoughtful underneath.</p>
         </div>
 
-        <ul class="design-intent" aria-label="Style 001 design intent">
+        <ul class="design-intent" aria-label="Debut top design intent" data-reveal style="--reveal-delay: 80ms">
           <li>Shaped cup</li>
           <li>Hook-and-eye band</li>
           <li>Adjustable straps</li>
@@ -796,7 +1021,8 @@
           height="2697"
           alt="Woman in a bright orange swimsuit reclining on a pink towel"
           loading="lazy"
-          decoding="async">
+          decoding="async"
+          data-parallax>
       </div>
     </section>
 
@@ -808,15 +1034,16 @@
           height="2700"
           alt="Woman in a brown swimsuit beside a sunlit beach rock"
           loading="lazy"
-          decoding="async">
+          decoding="async"
+          data-parallax>
       </div>
 
       <div class="founder-copy">
-        <p class="eyebrow">A note from Braeden</p>
-        <h2 id="founder-title">Built from a real frustration.</h2>
-        <p class="founder-body">I started Braeswim with one question: why should fuller cups have to choose between a minimal bikini and feeling held? Style 001 is my first attempt to change that. The first sample comes next, and I am taking the time to get it right before I call it finished.</p>
+        <p class="eyebrow" data-reveal>A note from Braeden</p>
+        <h2 id="founder-title" data-reveal style="--reveal-delay: 60ms">Built from a real frustration.</h2>
+        <p class="founder-body" data-reveal style="--reveal-delay: 120ms">I started Braeswim with one question: why should fuller cups have to choose between a minimal bikini and feeling held? This debut top is my first attempt to change that. The first sample comes next, and I am taking the time to get it right before I call it finished.</p>
 
-        <dl class="fit-note">
+        <dl class="fit-note" data-reveal style="--reveal-delay: 180ms">
           <dt>Size goal</dt>
           <dd>A-H, subject to fit testing.</dd>
         </dl>
@@ -825,7 +1052,7 @@
 
     <section class="join" id="join" aria-labelledby="join-title">
       <div class="join-inner">
-        <div class="join-copy">
+        <div class="join-copy" data-reveal>
           <p class="eyebrow">First access</p>
           <h2 id="join-title">Get in before the first drop.</h2>
           <p>Join the waitlist for sample updates and first access when Braeswim is ready.</p>
@@ -861,7 +1088,7 @@
       <footer class="site-footer">
         <p class="footer-wordmark">© <span data-year>2026</span> BRAESWIM</p>
         <p class="footer-disclosure">
-          Temporary editorial photography for visual direction only. Garments shown are not Braeswim Style 001.
+          Temporary editorial photography for visual direction only. Garments shown are not Braeswim's debut top.
           Photos via Pexels:
           <a href="https://www.pexels.com/photo/1757978/" target="_blank" rel="noopener">João Guilger</a>,
           <a href="https://www.pexels.com/photo/8070277/" target="_blank" rel="noopener">Ksenia Chernaya</a>,
@@ -877,21 +1104,103 @@
 
   <script>
     (() => {
+      const root = document.documentElement;
       const year = document.querySelector("[data-year]");
       if (year) year.textContent = new Date().getFullYear();
+
+      const header = document.querySelector(".site-header");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const activeParallax = new Set();
+      let scrollFrame = 0;
+
+      const updateScrollEffects = () => {
+        const scrollable = Math.max(root.scrollHeight - window.innerHeight, 1);
+        const progress = Math.min(Math.max(window.scrollY / scrollable, 0), 1);
+        root.style.setProperty("--scroll-progress", progress.toFixed(4));
+        if (header) header.classList.toggle("is-scrolled", window.scrollY > 32);
+
+        if (!reduceMotion) {
+          const amplitude = window.innerWidth < 900 ? 8 : 18;
+          activeParallax.forEach((image) => {
+            const frame = image.parentElement.getBoundingClientRect();
+            const centerDelta = frame.top + frame.height / 2 - window.innerHeight / 2;
+            const range = (window.innerHeight + frame.height) / 2;
+            const normalized = Math.max(-1, Math.min(1, centerDelta / range));
+            image.style.setProperty("--image-drift", `${(-normalized * amplitude).toFixed(2)}px`);
+          });
+        }
+
+        scrollFrame = 0;
+      };
+
+      const requestScrollUpdate = () => {
+        if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollEffects);
+      };
+
+      if (!reduceMotion) {
+        root.classList.add("motion-ok");
+
+        const revealItems = document.querySelectorAll("[data-reveal]");
+        const parallaxItems = document.querySelectorAll("[data-parallax]");
+
+        if ("IntersectionObserver" in window) {
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.target.hasAttribute("data-reveal") && entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+                return;
+              }
+
+              if (entry.target.hasAttribute("data-parallax")) {
+                if (entry.isIntersecting) {
+                  activeParallax.add(entry.target);
+                  entry.target.style.willChange = "transform";
+                } else {
+                  activeParallax.delete(entry.target);
+                  entry.target.style.removeProperty("will-change");
+                }
+                requestScrollUpdate();
+              }
+            });
+          }, {
+            threshold: 0.15,
+            rootMargin: "0px 0px -10% 0px"
+          });
+
+          revealItems.forEach((item) => observer.observe(item));
+          parallaxItems.forEach((item) => observer.observe(item));
+        } else {
+          revealItems.forEach((item) => item.classList.add("is-visible"));
+        }
+      } else {
+        document.querySelectorAll("[data-reveal]").forEach((item) => {
+          item.classList.add("is-visible");
+        });
+      }
+
+      window.addEventListener("scroll", requestScrollUpdate, { passive: true });
+      window.addEventListener("resize", requestScrollUpdate);
+      updateScrollEffects();
 
       if (!window.fetch || !window.FormData) return;
 
       document.querySelectorAll("[data-waitlist]").forEach((form) => {
         const submit = form.querySelector("[data-submit]");
         const submitLabel = form.querySelector("[data-submit-label]");
+        const emailInput = form.querySelector('input[name="email_address"]');
         const defaultLabel = submitLabel.textContent;
         const status = form.querySelector("[data-status]");
 
         form.addEventListener("submit", async (event) => {
+          if (form.classList.contains("is-success")) {
+            event.preventDefault();
+            return;
+          }
           if (!form.checkValidity()) return;
           event.preventDefault();
 
+          let succeeded = false;
           submit.disabled = true;
           form.setAttribute("aria-busy", "true");
           submitLabel.textContent = "Joining...";
@@ -907,16 +1216,21 @@
 
             if (!response.ok) throw new Error("Kit signup failed");
 
-            form.reset();
             status.textContent = "You are on the list. See you at the first drop.";
             status.setAttribute("data-state", "success");
+            form.classList.add("is-success");
+            submitLabel.textContent = "You're in";
+            if (emailInput) emailInput.disabled = true;
+            succeeded = true;
           } catch (error) {
             status.textContent = "We could not add you just now. Please try again.";
             status.setAttribute("data-state", "error");
           } finally {
-            submit.disabled = false;
             form.removeAttribute("aria-busy");
-            submitLabel.textContent = defaultLabel;
+            if (!succeeded) {
+              submit.disabled = false;
+              submitLabel.textContent = defaultLabel;
+            }
           }
         });
       });
